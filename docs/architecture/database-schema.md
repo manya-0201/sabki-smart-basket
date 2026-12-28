@@ -66,6 +66,7 @@ The household_id allows a shopping list to be associated with a household. A nul
 
 ### 6. basket_items
 | Column	| Data type |	Constraint | 
+|---|---|---|
 | id  |	UUID |	Primary Key |
 | shopping_list_id |	UUID |	Foreign Key |
 | product_id |	UUID |	Foreign Key |
