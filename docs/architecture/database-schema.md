@@ -79,6 +79,7 @@ We'll add a unique constraint on (shopping_list_id, product_id) so the same prod
 ## D. Purchase management
 ### 7. orders
 | Column  |	Data type |	Constraint |
+|---|---|---|
 | id  |	UUID  |	Primary Key |
 | user_id  |	UUID  |	Foreign Key |
 | external_order_id	| VARCHAR(150) |	Nullable |
