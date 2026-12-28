@@ -52,36 +52,39 @@ One user has at most one preference record.
 
 ## C. Shopping management
 ### 5. shopping_lists
-Column	Data type	Constraint
-id	UUID	Primary Key
-user_id	UUID	Foreign Key – owner
-household_id	UUID	Foreign Key, nullable
-list_name	VARCHAR(150)	NOT NULL
-list_type	VARCHAR(30)	NOT NULL
-created_at	TIMESTAMPTZ	NOT NULL
-updated_at	TIMESTAMPTZ	NOT NULL
+| Column  |	Data type  |	Constraint |
+|---|---|---|
+| id  |	UUID  |	Primary Key |
+| user_id  |	UUID  |	Foreign Key – owner |
+| household_id  |	UUID  |	Foreign Key, nullable |
+| list_name  |	VARCHAR(150)  |	NOT NULL |
+| list_type  |	VARCHAR(30)  |	NOT NULL |
+| created_at  |	TIMESTAMPTZ  |	NOT NULL |
+| updated_at  |	TIMESTAMPTZ  |	NOT NULL |
+
 The household_id allows a shopping list to be associated with a household. A null value means it is a personal list.
 
 ### 6. basket_items
-Column	Data type	Constraint
-id	UUID	Primary Key
-shopping_list_id	UUID	Foreign Key
-product_id	UUID	Foreign Key
-quantity	INTEGER	NOT NULL, greater than 0
-estimated_price	DECIMAL(10,2)	NOT NULL
-is_purchased	BOOLEAN	Default FALSE
-added_at	TIMESTAMPTZ	NOT NULL
+| Column	| Data type |	Constraint | 
+| id  |	UUID |	Primary Key |
+| shopping_list_id |	UUID |	Foreign Key |
+| product_id |	UUID |	Foreign Key |
+| quantity |	INTEGER  |	NOT NULL, greater than 0 |
+| estimated_price |	DECIMAL(10,2) |	NOT NULL |
+| is_purchased |	BOOLEAN  |	Default FALSE |
+| added_at |	TIMESTAMPTZ  |	NOT NULL |
+
 We'll add a unique constraint on (shopping_list_id, product_id) so the same product is represented by one basket item per list. Its quantity can be updated.
 ## D. Purchase management
 ### 7. orders
-Column	Data type	Constraint
-id	UUID	Primary Key
-user_id	UUID	Foreign Key
-external_order_id	VARCHAR(150)	Nullable
-total_amount	DECIMAL(10,2)	NOT NULL
-order_status	VARCHAR(30)	NOT NULL
-order_date	TIMESTAMPTZ	NOT NULL
-source	VARCHAR(50)	NOT NULL
+| Column  |	Data type |	Constraint |
+| id  |	UUID  |	Primary Key |
+| user_id  |	UUID  |	Foreign Key |
+| external_order_id	| VARCHAR(150) |	Nullable |
+| total_amount | DECIMAL(10,2) |	NOT NULL |
+| order_status |	VARCHAR(30)	| NOT NULL |
+| order_date | TIMESTAMPTZ |	NOT NULL |
+| source |	VARCHAR(50) |	NOT NULL |
 ### 8. order_items
 Column	Data type	Constraint
 id	UUID	Primary Key
