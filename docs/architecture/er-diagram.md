@@ -55,6 +55,7 @@ The initial database design consists of the following entities:
 ### 5. ER Diagram
 
 The detailed ER diagram is maintained in Mermaid format in this document.
+
 ![alt text](image-2.png)
 
 ### 6. Conclusion
