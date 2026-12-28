@@ -41,9 +41,6 @@ sabki-smart-basket/
 └── README.md
 ```
 
-## Project Type
-
-Individual B.Tech Computer Science and Engineering Major Project – 8th Semester.
 
 ## Development Status
 
