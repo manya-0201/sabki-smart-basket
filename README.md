@@ -1,6 +1,3 @@
-# sabki-smart-basket
-AI-powered smart shopping and purchase management system
-
 # Sabki Smart Basket
 
 **AI-Powered Smart Shopping and Purchase Management System**
