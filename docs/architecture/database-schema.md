@@ -32,10 +32,11 @@ A. User management
 One user has at most one preference record.
 B. Product catalogue
 ## 3. categories
-Column	Data type	Constraint
-id	UUID	Primary Key
-parent_category_id	UUID	Self-referencing Foreign Key, nullable
-name	VARCHAR(100)	NOT NULL
+| Column  |	Data type  |	Constraint  |
+|---|---|---|
+| id  |	UUID  |	Primary Key  |
+| parent_category_id  |	UUID  |	Self-referencing Foreign Key, nullable |
+| name  |	VARCHAR(100)  |	NOT NULL  |
 ## 4. products
 Column	Data type	Constraint
 id	UUID	Primary Key
