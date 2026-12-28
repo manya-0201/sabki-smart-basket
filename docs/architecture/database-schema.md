@@ -1,4 +1,4 @@
-1. Final database structure
+# 1. Final database structure
 We'll organise the database into six logical groups.
 Group	Tables
 User management	users, user_preferences
@@ -8,18 +8,18 @@ Purchase management	orders, order_items
 Collaboration	households, household_members, basket_activity
 AI/ML and analytics	user_product_interactions, recommendations, purchase_predictions, notifications
 We will also add external_integrations for future Sabki Shop data mapping.
-2. Detailed table structure
+# 2. Detailed table structure
 Here is the proposed schema. These are the columns we'll use as our starting point; we'll refine them when implementing Prisma models.
 A. User management
-1. users
-Column	Data type	Constraint
-id	UUID	Primary Key
-name	VARCHAR(100)	NOT NULL
-email	VARCHAR(255)	UNIQUE, NOT NULL
-password_hash	TEXT	NOT NULL
-created_at	TIMESTAMPTZ	NOT NULL
-updated_at	TIMESTAMPTZ	NOT NULL
-2. user_preferences
+## 1. users
+| Column  |	Data type  |	Constraint
+| id  |	UUID  |	Primary Key
+| name  |	VARCHAR(100)  |	NOT NULL
+| email  |	VARCHAR(255)  |	UNIQUE, NOT NULL
+| password_hash  |	TEXT  |	NOT NULL
+| created_at  |	TIMESTAMPTZ  |	NOT NULL
+| updated_at  |	TIMESTAMPTZ  |	NOT NULL
+## 2. user_preferences
 Column	Data type	Constraint
 id	UUID	Primary Key
 user_id	UUID	Foreign Key, UNIQUE
@@ -28,12 +28,12 @@ monthly_budget	DECIMAL(10,2)	Optional
 notifications_enabled	BOOLEAN	Default TRUE
 One user has at most one preference record.
 B. Product catalogue
-3. categories
+## 3. categories
 Column	Data type	Constraint
 id	UUID	Primary Key
 parent_category_id	UUID	Self-referencing Foreign Key, nullable
 name	VARCHAR(100)	NOT NULL
-4. products
+## 4. products
 Column	Data type	Constraint
 id	UUID	Primary Key
 category_id	UUID	Foreign Key
@@ -45,7 +45,7 @@ image_url	TEXT	Optional
 availability_status	VARCHAR(30)	NOT NULL
 created_at	TIMESTAMPTZ	NOT NULL
 C. Shopping management
-5. shopping_lists
+## 5. shopping_lists
 Column	Data type	Constraint
 id	UUID	Primary Key
 user_id	UUID	Foreign Key – owner
@@ -56,7 +56,7 @@ created_at	TIMESTAMPTZ	NOT NULL
 updated_at	TIMESTAMPTZ	NOT NULL
 The household_id allows a shopping list to be associated with a household. A null value means it is a personal list.
 
-6. basket_items
+## 6. basket_items
 Column	Data type	Constraint
 id	UUID	Primary Key
 shopping_list_id	UUID	Foreign Key
@@ -67,7 +67,7 @@ is_purchased	BOOLEAN	Default FALSE
 added_at	TIMESTAMPTZ	NOT NULL
 We'll add a unique constraint on (shopping_list_id, product_id) so the same product is represented by one basket item per list. Its quantity can be updated.
 D. Purchase management
-7. orders
+## 7. orders
 Column	Data type	Constraint
 id	UUID	Primary Key
 user_id	UUID	Foreign Key
@@ -76,7 +76,7 @@ total_amount	DECIMAL(10,2)	NOT NULL
 order_status	VARCHAR(30)	NOT NULL
 order_date	TIMESTAMPTZ	NOT NULL
 source	VARCHAR(50)	NOT NULL
-8. order_items
+## 8. order_items
 Column	Data type	Constraint
 id	UUID	Primary Key
 order_id	UUID	Foreign Key
@@ -84,12 +84,12 @@ product_id	UUID	Foreign Key
 quantity	INTEGER	NOT NULL, greater than 0
 unit_price	DECIMAL(10,2)	NOT NULL
 E. Collaboration
-9. households
+## 9. households
 - id – UUID, Primary Key
 - household_name – VARCHAR(150), NOT NULL
 - created_by – UUID, Foreign Key referencing users
 - created_at – TIMESTAMPTZ
-10. household_members
+## 10. household_members
 - id – UUID, Primary Key
 - household_id – UUID, Foreign Key
 - user_id – UUID, Foreign Key
@@ -97,7 +97,7 @@ E. Collaboration
 - joined_at – TIMESTAMPTZ
 Add a unique constraint on (household_id, user_id) to prevent duplicate membership.
 
-11. basket_activity
+## 11. basket_activity
 - id – UUID, Primary Key
 - shopping_list_id – UUID, Foreign Key
 - user_id – UUID, Foreign Key
@@ -105,13 +105,13 @@ Add a unique constraint on (household_id, user_id) to prevent duplicate membersh
 - action – VARCHAR(50), NOT NULL
 - created_at – TIMESTAMPTZ
 F. AI/ML and notifications
-12. user_product_interactions
+## 12. user_product_interactions
 - id – UUID, Primary Key
 - user_id – UUID, Foreign Key
 - product_id – UUID, Foreign Key
 - interaction_type – VARCHAR(50), NOT NULL
 - interaction_timestamp – TIMESTAMPTZ
-13. recommendations
+## 13. recommendations
 - id – UUID, Primary Key
 - user_id – UUID, Foreign Key
 - product_id – UUID, Foreign Key
@@ -119,7 +119,7 @@ F. AI/ML and notifications
 - recommendation_reason – TEXT
 - model_version – VARCHAR(50)
 - generated_at – TIMESTAMPTZ
-14. purchase_predictions
+## 14. purchase_predictions
 - id – UUID, Primary Key
 - user_id – UUID, Foreign Key
 - product_id – UUID, Foreign Key
@@ -127,14 +127,14 @@ F. AI/ML and notifications
 - predicted_date – TIMESTAMPTZ
 - model_version – VARCHAR(50)
 - generated_at – TIMESTAMPTZ
-15. notifications
+## 15. notifications
 - id – UUID, Primary Key
 - user_id – UUID, Foreign Key
 - notification_type – VARCHAR(50)
 - message – TEXT
 - is_read – BOOLEAN, default FALSE
 - created_at – TIMESTAMPTZ
-16. external_integrations
+## 16. external_integrations
 - id – UUID, Primary Key
 - provider – VARCHAR(100)
 - external_entity_id – VARCHAR(150)
@@ -142,7 +142,7 @@ F. AI/ML and notifications
 - entity_type – VARCHAR(50)
 - last_synced_at – TIMESTAMPTZ, nullable
 This will help map external Sabki Shop product or order identifiers to our internal records. We'll enforce appropriate uniqueness rules for each provider and entity type.
-3. Database normalisation
+# 3. Database normalisation
 Normalisation is the process of organising database tables to reduce duplicate data and prevent data inconsistencies.
 
 We'll use three normalisation levels.
@@ -176,7 +176,7 @@ A table must:
 For example, storing category_name repeatedly in every product record is unnecessary when category_id can reference a separate categories table.
 
 This keeps category information in one place.
-4. Database constraints and indexes
+# 4. Database constraints and indexes
 We'll apply these important rules:
 Rule	Application
 Primary Key	Every table has a unique identifier
@@ -194,11 +194,11 @@ Important indexes will include:
 - orders.user_id
 - user_product_interactions.user_id, product_id
 We'll choose additional indexes based on actual query patterns.
-5. Conclusion
+# 5. Conclusion
 The proposed database schema provides a structured foundation for Sabki Smart Basket. The use of relational tables, primary keys, foreign keys, constraints and normalisation helps maintain data integrity and reduce unnecessary duplication.
 
 The database will be implemented using PostgreSQL with Prisma ORM.
-5. Important design decisions
+# 6. Important design decisions
 Before saving this documentation, keep these corrections in mind:
 1. A shared list needs a household_id relationship, not just a list owner.
 2. A user's preferences should be unique per user.
