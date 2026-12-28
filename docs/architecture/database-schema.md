@@ -21,12 +21,13 @@ A. User management
 | created_at  |	TIMESTAMPTZ  |	NOT NULL |
 | updated_at  |	TIMESTAMPTZ  |	NOT NULL |
 ## 2. user_preferences
-Column	Data type	Constraint
-id	UUID	Primary Key
-user_id	UUID	Foreign Key, UNIQUE
-preferred_categories	JSONB	Optional
-monthly_budget	DECIMAL(10,2)	Optional
-notifications_enabled	BOOLEAN	Default TRUE
+| Column  |	Data type  |	Constraint |
+|---|---|---|
+| id  |	UUID  |	Primary Key |
+| user_id  | UUID  |	Foreign Key, UNIQUE | 
+| preferred_categories  |	JSONB  |	Optional |
+| monthly_budget  |	DECIMAL(10,2)  |	Optional |
+| notifications_enabled	BOOLEAN	Default TRUE
 One user has at most one preference record.
 B. Product catalogue
 ## 3. categories
