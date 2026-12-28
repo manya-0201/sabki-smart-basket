@@ -10,8 +10,8 @@ AI/ML and analytics	user_product_interactions, recommendations, purchase_predict
 We will also add external_integrations for future Sabki Shop data mapping.
 # 2. Detailed table structure
 Here is the proposed schema. These are the columns we'll use as our starting point; we'll refine them when implementing Prisma models.
-A. User management
-## 1. users
+## A. User management
+### 1. users
 | Column  |	Data type  |	Constraint |
 |---|---|---|
 | id  |	UUID  |	Primary Key |
@@ -20,7 +20,7 @@ A. User management
 | password_hash  |	TEXT  |	NOT NULL |
 | created_at  |	TIMESTAMPTZ  |	NOT NULL |
 | updated_at  |	TIMESTAMPTZ  |	NOT NULL |
-## 2. user_preferences
+### 2. user_preferences
 | Column  |	Data type  |	Constraint |
 |---|---|---|
 | id  |	UUID  |	Primary Key |
@@ -30,26 +30,28 @@ A. User management
 | notifications_enabled |	BOOLEAN	Default | TRUE |
 
 One user has at most one preference record.
-B. Product catalogue
-## 3. categories
+## B. Product catalogue
+### 3. categories
 | Column  |	Data type  |	Constraint  |
 |---|---|---|
 | id  |	UUID  |	Primary Key  |
 | parent_category_id  |	UUID  |	Self-referencing Foreign Key, nullable |
 | name  |	VARCHAR(100)  |	NOT NULL  |
-## 4. products
-Column	Data type	Constraint
-id	UUID	Primary Key
-category_id	UUID	Foreign Key
-name	VARCHAR(200)	NOT NULL
-description	TEXT	Optional
-brand	VARCHAR(100)	Optional
-price	DECIMAL(10,2)	NOT NULL
-image_url	TEXT	Optional
-availability_status	VARCHAR(30)	NOT NULL
-created_at	TIMESTAMPTZ	NOT NULL
-C. Shopping management
-## 5. shopping_lists
+### 4. products
+| Column  |	Data type  |	Constraint  |
+|---|---|---|
+| id  |	UUID  |	Primary Key  |
+| category_id  |	UUID  |	Foreign Key  |
+| name  |	VARCHAR(200)  |	NOT NULL  |
+| description  |	TEXT  |	Optional  |
+| brand  |	VARCHAR(100)  |	Optional  |
+| price  |	DECIMAL(10,2)  |	NOT NULL  |
+| image_url  |	TEXT  |	Optional  |
+| availability_status  |	VARCHAR(30)  |	NOT NULL  |
+| created_at  |	TIMESTAMPTZ  |	NOT NULL  |
+
+## C. Shopping management
+### 5. shopping_lists
 Column	Data type	Constraint
 id	UUID	Primary Key
 user_id	UUID	Foreign Key – owner
@@ -60,7 +62,7 @@ created_at	TIMESTAMPTZ	NOT NULL
 updated_at	TIMESTAMPTZ	NOT NULL
 The household_id allows a shopping list to be associated with a household. A null value means it is a personal list.
 
-## 6. basket_items
+### 6. basket_items
 Column	Data type	Constraint
 id	UUID	Primary Key
 shopping_list_id	UUID	Foreign Key
@@ -70,8 +72,8 @@ estimated_price	DECIMAL(10,2)	NOT NULL
 is_purchased	BOOLEAN	Default FALSE
 added_at	TIMESTAMPTZ	NOT NULL
 We'll add a unique constraint on (shopping_list_id, product_id) so the same product is represented by one basket item per list. Its quantity can be updated.
-D. Purchase management
-## 7. orders
+## D. Purchase management
+### 7. orders
 Column	Data type	Constraint
 id	UUID	Primary Key
 user_id	UUID	Foreign Key
@@ -80,20 +82,20 @@ total_amount	DECIMAL(10,2)	NOT NULL
 order_status	VARCHAR(30)	NOT NULL
 order_date	TIMESTAMPTZ	NOT NULL
 source	VARCHAR(50)	NOT NULL
-## 8. order_items
+### 8. order_items
 Column	Data type	Constraint
 id	UUID	Primary Key
 order_id	UUID	Foreign Key
 product_id	UUID	Foreign Key
 quantity	INTEGER	NOT NULL, greater than 0
 unit_price	DECIMAL(10,2)	NOT NULL
-E. Collaboration
-## 9. households
+## E. Collaboration
+### 9. households
 - id – UUID, Primary Key
 - household_name – VARCHAR(150), NOT NULL
 - created_by – UUID, Foreign Key referencing users
 - created_at – TIMESTAMPTZ
-## 10. household_members
+### 10. household_members
 - id – UUID, Primary Key
 - household_id – UUID, Foreign Key
 - user_id – UUID, Foreign Key
@@ -101,21 +103,21 @@ E. Collaboration
 - joined_at – TIMESTAMPTZ
 Add a unique constraint on (household_id, user_id) to prevent duplicate membership.
 
-## 11. basket_activity
+### 11. basket_activity
 - id – UUID, Primary Key
 - shopping_list_id – UUID, Foreign Key
 - user_id – UUID, Foreign Key
 - product_id – UUID, nullable Foreign Key
 - action – VARCHAR(50), NOT NULL
 - created_at – TIMESTAMPTZ
-F. AI/ML and notifications
-## 12. user_product_interactions
+## F. AI/ML and notifications
+### 12. user_product_interactions
 - id – UUID, Primary Key
 - user_id – UUID, Foreign Key
 - product_id – UUID, Foreign Key
 - interaction_type – VARCHAR(50), NOT NULL
 - interaction_timestamp – TIMESTAMPTZ
-## 13. recommendations
+### 13. recommendations
 - id – UUID, Primary Key
 - user_id – UUID, Foreign Key
 - product_id – UUID, Foreign Key
@@ -123,7 +125,7 @@ F. AI/ML and notifications
 - recommendation_reason – TEXT
 - model_version – VARCHAR(50)
 - generated_at – TIMESTAMPTZ
-## 14. purchase_predictions
+### 14. purchase_predictions
 - id – UUID, Primary Key
 - user_id – UUID, Foreign Key
 - product_id – UUID, Foreign Key
@@ -131,14 +133,14 @@ F. AI/ML and notifications
 - predicted_date – TIMESTAMPTZ
 - model_version – VARCHAR(50)
 - generated_at – TIMESTAMPTZ
-## 15. notifications
+### 15. notifications
 - id – UUID, Primary Key
 - user_id – UUID, Foreign Key
 - notification_type – VARCHAR(50)
 - message – TEXT
 - is_read – BOOLEAN, default FALSE
 - created_at – TIMESTAMPTZ
-## 16. external_integrations
+### 16. external_integrations
 - id – UUID, Primary Key
 - provider – VARCHAR(100)
 - external_entity_id – VARCHAR(150)
