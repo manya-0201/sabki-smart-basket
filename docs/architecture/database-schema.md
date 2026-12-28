@@ -86,12 +86,13 @@ We'll add a unique constraint on (shopping_list_id, product_id) so the same prod
 | order_date | TIMESTAMPTZ |	NOT NULL |
 | source |	VARCHAR(50) |	NOT NULL |
 ### 8. order_items
-Column	Data type	Constraint
-id	UUID	Primary Key
-order_id	UUID	Foreign Key
-product_id	UUID	Foreign Key
-quantity	INTEGER	NOT NULL, greater than 0
-unit_price	DECIMAL(10,2)	NOT NULL
+| Column |	Data type |	Constraint |
+|---|---|---|
+| id |	UUID |	Primary Key |
+| order_id |	UUID |	Foreign Key |
+| product_id	UUID |	Foreign Key |
+| quantity |	INTEGER |	NOT NULL, greater than 0 |
+| unit_price |	DECIMAL(10,2) |	NOT NULL |
 ## E. Collaboration
 ### 9. households
 - id – UUID, Primary Key
