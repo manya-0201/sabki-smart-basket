@@ -28,6 +28,7 @@ A. User management
 | preferred_categories  |	JSONB  |	Optional |
 | monthly_budget  |	DECIMAL(10,2)  |	Optional |
 | notifications_enabled |	BOOLEAN	Default | TRUE |
+
 One user has at most one preference record.
 B. Product catalogue
 ## 3. categories
